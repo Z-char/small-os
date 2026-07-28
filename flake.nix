@@ -31,14 +31,15 @@
         in
         {
           default = pkgs.mkShell {
-            packages = with pkgs; [
-              clang
-              llvm
-              lld
-              qemu
-              gnumake
-              curl
-            ];
+	  packages = [
+	    pkgs.qemu
+	    pkgs.gnumake
+	    pkgs.curl
+
+	    pkgs.llvmPackages.clang-unwrapped
+	    pkgs.llvmPackages.lld
+	    pkgs.llvmPackages.llvm
+	  ];
 
             shellHook = ''
           export OPENSBI="${opensbi-riscv32}"
@@ -57,6 +58,9 @@
           else
             echo "WARNING: clang does not show riscv32 target"
           fi
+
+	  echo "clang = $(command -v clang)"
+	  echo "lld   = $(command -v ld.lld)"
 	  '';
           };
         });
